@@ -1,0 +1,36 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'br.penumbra.game'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'br.penumbra.game'
+        // Android 5.0+ : cobre aparelhos antigos de 32 bits (armeabi-v7a)
+        minSdk 21
+        targetSdk 34
+        versionCode 1
+        versionName '1.0'
+        // Sem codigo nativo (NDK): o APK e puro Java + HTML, roda em 32 e 64 bits.
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            // assinado com a chave de debug so para poder instalar direto; troque por sua chave para publicar
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    lint {
+        abortOnError false
+    }
+}
