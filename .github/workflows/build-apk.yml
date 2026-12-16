@@ -1,0 +1,30 @@
+name: Temporary Penumbra APK build
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract project archive
+        run: unzip -q penumbra-completo.zip -d build-src
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Build APK
+        run: |
+          cp build-src/penumbra/app/index.html build-src/penumbra/android/app/src/main/assets/index.html
+          gradle -p build-src/penumbra/android assembleRelease --no-daemon
+      - uses: actions/upload-artifact@v4
+        with:
+          name: penumbra-apk
+          path: build-src/penumbra/android/app/build/outputs/apk/release/*.apk
+          if-no-files-found: error
